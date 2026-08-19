@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurorawoods 的主页</title>
+
+  <style>
+    /* ===== 全局重置 & 基础 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f0f2f5;
+      height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1a2332;
+      display: flex;
+    }
+
+    /* ===== 工具类（保留原有用法） ===== */
+    .flex {
+      display: flex;
+    }
+    .flex1 {
+      flex: 1;
+    }
+    .column {
+      flex-direction: column;
+    }
+    .baiSe {
+      background-color: #ffffff;
+    }
+    .yinYing {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .yinYing:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+    .mg8 {
+      margin: 8px;
+    }
+    .mgr8 {
+      margin-right: 8px;
+    }
+    .mgt8 {
+      margin-top: 8px;
+    }
+    .juzhong {
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* ===== 侧边栏 ===== */
+    .sidebar {
+      width: 220px;
+      background: #fff;
+      border-right: 1px solid #e8eaed;
+      z-index: 1;
+      flex-shrink: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 头像栏 */
+    .avatar-box {
+      padding: 20px 12px;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e8eaed;
+      background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+    }
+    .avatar-box img {
+      border-radius: 50%;
+      border: 2px solid #e0e5ec;
+      height: 60px;
+      width: 60px;
+      object-fit: cover;
+    }
+    .avatar-box .username {
+      margin-left: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1a2332;
+    }
+
+    /* 导航项 */
+    .daohang {
+      padding: 14px 20px;
+      border-bottom: 1px solid #f0f2f5;
+      font-size: 15px;
+      color: #4a5568;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .daohang:hover {
+      background: #f7f9fc;
+      color: #2563eb;
+    }
+    .daohang a {
+      color: inherit;
+      text-decoration: none;
+      display: block;
+    }
+    .daohang a:hover {
+      color: #2563eb;
+    }
+
+    /* ===== 主区域 ===== */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #f0f2f5;
+      overflow: hidden;
+    }
+
+    /* 头部 */
+    .header {
+      height: 64px;
+      background: #fff;
+      border-bottom: 1px solid #e8eaed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a2332;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* 内容区 */
+    .content {
+      flex: 1;
+      overflow: auto;
+      padding: 12px 16px 16px 8px;
+      display: flex;
+    }
+
+    /* 左区（3份） */
+    .left-panel {
+      flex: 3;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      margin: 8px 4px 8px 8px;
+    }
+
+    /* 数据区（四个小卡片） */
+    .data-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .data-card {
+      flex: 1;
+      height: 110px;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 14px;
+      color: #2d3748;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .data-card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+    .data-card a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .data-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* 列表区（大卡片列表） */
+    .list-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .list-item {
+      height: 160px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .list-item:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+    .list-item p {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #2d3748;
+    }
+    .list-item a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .list-item a:hover {
+      text-decoration: underline;
+    }
+    .list-item img {
+      max-height: 80px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+    }
+
+    /* 右区（1份） */
+    .right-panel {
+      flex: 1;
+      min-width: 160px;
+      margin: 8px 8px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .right-panel .placeholder {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      color: #a0aec0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      flex: 1;
+    }
+    .right-panel .placeholder:first-child {
+      height: 150px;
+    }
+    .right-panel .placeholder:last-child {
+      height: 300px;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 180px;
+      }
+      .right-panel {
+        display: none;
+      }
+      .data-card {
+        height: 90px;
+      }
+      .list-item {
+        height: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 侧边栏 ===== -->
+  <div class="sidebar">
+    <!-- 头像栏 -->
+    <div class="avatar-box flex">
+      <img src="https://www.danmuxiu.cn/uploads/allimg/220126/1-220126002I9625.jpg" alt="avatar" />
+      <span class="username">aurorawoods</span>
+    </div>
+
+    <!-- 导航列表 -->
+    <div class="flex1">
+      <div class="daohang">
+        <a href="https://www.bing.com/search?q=%E6%B1%A4%E5%A7%86%E7%8C%AB%E8%A1%A8%E6%83%85%E5%8C%85&qs=n&form=QBRE&sp=-1&lq=0&pq=%E6%B1%A4%E5%A7%86%E7%8C%AB%E8%A1%A8%E6%83%85%E5%8C%85&sc=10-6&sk=&cvid=D82F2867BF8445F8946B2BC53BF50B4E&ghsh=0&ghacc=0&ghpl=&mkt=zh-CN">资源</a>
+      </div>
+      <div class="daohang">
+        <a href="https://aurorawood.github.io/first/wangpan">网盘</a>
+      </div>
+      <div class="daohang">
+        <a href="https://space.bilibili.com/401961442?spm_id_from=333.976.0.0">b站账号</a>
+      </div>
+      <div class="daohang">导航</div>
+      <div class="daohang">导航</div>
+    </div>
+  </div>
+
+  <!-- ===== 主区域 ===== -->
+  <div class="main-area">
+    <!-- 头部 -->
+    <div class="header">
+      <h2>Aurorawoods的主页</h2>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="content">
+      <!-- 左区 -->
+      <div class="left-panel">
+        <!-- 数据区（四个小卡片） -->
+        <div class="data-row">
+          <div class="data-card">
+            <a href="ToDoList.html">每日清单</a>
+          </div>
+          <div class="data-card">
+            <a href="video player.html">本地视频播放器</a>
+          </div>
+          <div class="data-card">THIRD</div>
+          <div class="data-card">FORTH</div>
+        </div>
+
+        <!-- 列表区 -->
+        <div class="list-area">
+          <div class="list-item">
+            <p>想学吗</p>
+            <a href="https://www.baidu.com/">点这</a>
+            <!-- 原来的背景图依然保留，用内联样式 -->
+            <style>
+              /* 这个 style 标签是原代码里的，保留 */
+              body { background-image: url('https://img-prod-cms-rt-microsoft-com.akamaized.net/cms/api/am/imageFileData/RE4wqHU?ver=3bd5'); }
+            </style>
+          </div>
+          <div class="list-item">
+            <img src="https://th.bing.com/th/id/OIP.l078emu_QUX8saL_mLJRnQHaGP?rs=1&pid=ImgDetMain" alt="fun" />
+            <a href="https://aurorawood.github.io/first/fun">别点这</a>
+          </div>
+          <div class="list-item"></div>
+          <div class="list-item"></div>
+          <div class="list-item"></div>
+          <div class="list-item"></div>
+        </div>
+      </div>
+
+      <!-- 右区 -->
+      <div class="right-panel">
+        <div class="placeholder">提示区</div>
+        <div class="placeholder">消息区</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
